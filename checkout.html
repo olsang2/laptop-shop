@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html class="dark" lang="ko">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>결제하기 - LuxLaptop</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#A855F7",
+                        "background-light": "#F8F9FA",
+                        "background-dark": "#000000",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glow-button {
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top left, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #A855F7;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white transition-colors duration-300">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 px-6 py-4 glass-card bg-white/80 dark:bg-black/80 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <button onclick="window.location.href='cart.html'" class="p-2 rounded-full hover:bg-white/10 transition-colors">
+                    <span class="material-icons-outlined">arrow_back</span>
+                </button>
+                <h1 class="text-2xl font-light tracking-tight">결제하기</h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="document.documentElement.classList.toggle('dark')" class="p-2 rounded-full hover:bg-white/10 transition-colors">
+                    <span class="material-icons-outlined">dark_mode</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative min-h-screen pt-24 pb-16">
+        <div class="absolute inset-0 hero-gradient pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Progress Steps -->
+            <div class="mb-12">
+                <div class="flex items-center justify-center gap-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-medium">
+                            1
+                        </div>
+                        <span class="text-sm font-medium hidden md:inline">배송 정보</span>
+                    </div>
+                    <div class="w-16 h-0.5 bg-slate-300 dark:bg-white/20"></div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-10 h-10 rounded-full bg-slate-300 dark:bg-white/20 flex items-center justify-center font-medium">
+                            2
+                        </div>
+                        <span class="text-sm font-medium text-slate-400 hidden md:inline">결제</span>
+                    </div>
+                    <div class="w-16 h-0.5 bg-slate-300 dark:bg-white/20"></div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-10 h-10 rounded-full bg-slate-300 dark:bg-white/20 flex items-center justify-center font-medium">
+                            3
+                        </div>
+                        <span class="text-sm font-medium text-slate-400 hidden md:inline">완료</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Checkout Form -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Contact Information -->
+                    <div class="p-8 rounded-3xl glass-card bg-white/50 dark:bg-white/5 border border-slate-200 dark:border-white/10 space-y-6">
+                        <div class="flex items-center gap-3">
+                            <span class="material-icons-outlined text-primary">person</span>
+                            <h2 class="text-xl font-medium">연락처 정보</h2>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <label class="text-sm text-slate-600 dark:text-slate-400">이름</label>
+                                <input type="text"
+                                       placeholder="홍길동"
+                                       class="w-full px-4 py-3 rounded-2xl bg-white/50 dark:bg-black/30 border border-slate-200 dark:border-white/10 transition-colors"/>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm text-slate-600 dark:text-slate-400">성</label>
+                                <input type="text"
+                                       placeholder="김"
+                                       class="w-full px-4 py-3 rounded-2xl bg-white/50 dark:bg-black/30 border border-slate-200 dark:border-white/10 transition-colors"/>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm text-slate-600 dark:text-slate-400">이메일</label>
+                            <input type="email"
+                                   placeholder="example@email.com"
+                                   class="w-full px-4 py-3 rounded-2xl bg-white/50 dark:bg-black/30 border border-slate-200 dark:border-white/10 transition-colors"/>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm text-slate-600 dark:text-slate-400">전화번호</label>
+                            <input type="tel"
+                                   placeholder="010-1234-5678"
+                                   class="w-full px-4 py-3 rounded-2xl bg-white/50 dark:bg-black/30 border border-slate-200 dark:border-white/10 transition-colors"/>
+                        </div>
+                    </div>
+
+                    <!-- Shipping Information -->
+                    <div class="p-8 rounded-3xl glass-card bg-white/50 dark:bg-white/5 border border-slate-200 dark:border-white/10 space-y-6">
+                        <div class="flex items-center gap-3">
+                            <span class="material-icons-outlined text-primary">local_shipping</span>
+                            <h2 class="text-xl font-medium">배송 정보</h2>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm text-slate-600 dark:text-slate-400">주소</label>
+                            <input type="text"
+                                   placeholder="도로명 주소"
+                                   class="w-full px-4 py-3 rounded-2xl bg-white/50 dark:bg-black/30 border border-slate-200 dark:border-white/10 transition-colors"/>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm text-slate-600 dark:text-slate-400">상세 주소</label>
+                            <input type="text"
+                                   placeholder="아파트, 동/호수 등"
+                                   class="w-full px-4 py-3 rounded-2xl bg-white/50 dark:bg-black/30 border border-slate-200 dark:border-white/10 transition-colors"/>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="space-y-2">
+                                <label class="text-sm text-slate-600 dark:text-slate-400">시/도</label>
+                                <input type="text"
+                                       placeholder="서울특별시"
+                                       class="w-full px-4 py-3 rounded-2xl bg-white/50 dark:bg-black/30 border border-slate-200 dark:border-white/10 transition-colors"/>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm text-slate-600 dark:text-slate-400">구/군</label>
+                                <input type="text"
+                                       placeholder="강남구"
+                                       class="w-full px-4 py-3 rounded-2xl bg-white/50 dark:bg-black/30 border border-slate-200 dark:border-white/10 transition-colors"/>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm text-slate-600 dark:text-slate-400">우편번호</label>
+                                <input type="text"
+                                       placeholder="12345"
+                                       class="w-full px-4 py-3 rounded-2xl bg-white/50 dark:bg-black/30 border border-slate-200 dark:border-white/10 transition-colors"/>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm text-slate-600 dark:text-slate-400">배송 메모 (선택사항)</label>
+                            <textarea rows="3"
+                                      placeholder="배송 시 요청사항을 입력해주세요"
+                                      class="w-full px-4 py-3 rounded-2xl bg-white/50 dark:bg-black/30 border border-slate-200 dark:border-white/10 transition-colors resize-none"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="p-8 rounded-3xl glass-card bg-white/50 dark:bg-white/5 border border-slate-200 dark:border-white/10 space-y-6">
+                        <div class="flex items-center gap-3">
+                            <span class="material-icons-outlined text-primary">payment</span>
+                            <h2 class="text-xl font-medium">결제 방법</h2>
+                        </div>
+
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-4 p-4 rounded-2xl border-2 border-primary bg-primary/10 cursor-pointer transition-all">
+                                <input type="radio" name="payment" value="card" checked class="w-5 h-5 text-primary"/>
+                                <div class="flex items-center gap-3 flex-1">
+                                    <span class="material-icons-outlined text-primary">credit_card</span>
+                                    <span class="font-medium">신용/체크카드</span>
+                                </div>
+                            </label>
+
+                            <label class="flex items-center gap-4 p-4 rounded-2xl border-2 border-slate-200 dark:border-white/10 hover:border-primary hover:bg-primary/5 cursor-pointer transition-all">
+                                <input type="radio" name="payment" value="bank" class="w-5 h-5 text-primary"/>
+                                <div class="flex items-center gap-3 flex-1">
+                                    <span class="material-icons-outlined text-slate-600 dark:text-slate-400">account_balance</span>
+                                    <span class="font-medium">계좌이체</span>
+                                </div>
+                            </label>
+
+                            <label class="flex items-center gap-4 p-4 rounded-2xl border-2 border-slate-200 dark:border-white/10 hover:border-primary hover:bg-primary/5 cursor-pointer transition-all">
+                                <input type="radio" name="payment" value="paypal" class="w-5 h-5 text-primary"/>
+                                <div class="flex items-center gap-3 flex-1">
+                                    <span class="material-icons-outlined text-slate-600 dark:text-slate-400">account_balance_wallet</span>
+                                    <span class="font-medium">PayPal</span>
+                                </div>
+                            </label>
+
+                            <label class="flex items-center gap-4 p-4 rounded-2xl border-2 border-slate-200 dark:border-white/10 hover:border-primary hover:bg-primary/5 cursor-pointer transition-all">
+                                <input type="radio" name="payment" value="kakao" class="w-5 h-5 text-primary"/>
+                                <div class="flex items-center gap-3 flex-1">
+                                    <span class="material-icons-outlined text-slate-600 dark:text-slate-400">smartphone</span>
+                                    <span class="font-medium">카카오페이</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Card Details (shown only for card payment) -->
+                        <div class="space-y-4 pt-6 border-t border-slate-200 dark:border-white/10">
+                            <div class="space-y-2">
+                                <label class="text-sm text-slate-600 dark:text-slate-400">카드 번호</label>
+                                <input type="text"
+                                       placeholder="1234 5678 9012 3456"
+                                       class="w-full px-4 py-3 rounded-2xl bg-white/50 dark:bg-black/30 border border-slate-200 dark:border-white/10 transition-colors"/>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="space-y-2">
+                                    <label class="text-sm text-slate-600 dark:text-slate-400">유효기간</label>
+                                    <input type="text"
+                                           placeholder="MM/YY"
+                                           class="w-full px-4 py-3 rounded-2xl bg-white/50 dark:bg-black/30 border border-slate-200 dark:border-white/10 transition-colors"/>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-sm text-slate-600 dark:text-slate-400">CVC</label>
+                                    <input type="text"
+                                           placeholder="123"
+                                           class="w-full px-4 py-3 rounded-2xl bg-white/50 dark:bg-black/30 border border-slate-200 dark:border-white/10 transition-colors"/>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm text-slate-600 dark:text-slate-400">카드 소유자명</label>
+                                <input type="text"
+                                       placeholder="HONG GILDONG"
+                                       class="w-full px-4 py-3 rounded-2xl bg-white/50 dark:bg-black/30 border border-slate-200 dark:border-white/10 transition-colors"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Terms and Conditions -->
+                    <div class="p-8 rounded-3xl glass-card bg-white/50 dark:bg-white/5 border border-slate-200 dark:border-white/10 space-y-4">
+                        <label class="flex items-start gap-3 cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 mt-0.5 text-primary rounded"/>
+                            <div class="flex-1">
+                                <p class="font-medium">이용약관 및 개인정보처리방침에 동의합니다</p>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">주문 및 결제를 진행하려면 약관에 동의해야 합니다.</p>
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-3 cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 mt-0.5 text-primary rounded"/>
+                            <div class="flex-1">
+                                <p class="font-medium">마케팅 정보 수신 동의 (선택)</p>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">신제품 및 프로모션 정보를 이메일로 받아보실 수 있습니다.</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Order Summary (Sticky) -->
+                <div class="lg:col-span-1">
+                    <div class="sticky top-24 space-y-6">
+                        <div class="p-6 rounded-3xl glass-card bg-white/50 dark:bg-white/5 border border-slate-200 dark:border-white/10 space-y-6">
+                            <h3 class="text-xl font-medium">주문 요약</h3>
+
+                            <!-- Items Preview -->
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-16 h-16 rounded-xl bg-white/50 dark:bg-white/5 flex items-center justify-center overflow-hidden">
+                                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwxxSfyWtqd3azSyc6Fx0VeU_Q2APLJqG3PlZ-P8vc7wvUWYlwO1rmnW7EmE3tQlIi59Wg-Aof_x8jCCzRJcATFoIze07swd9hTMpWcUno3dHhODJC11I6zFEJ3HAq0eXz71Q9tFK-do1HOgF1iJVNH1zjDB-s7hJe5FKqr-3XI-otWHyPnkYpv48b6yYqf9Kb7aV_P_7YswkLPV2HH5t5kbbEmw-BOwiSWhGtw3sRvT-swTuVh6ydxFj5wlAEE0enpubCPTwMn2dX"
+                                             alt="AuraBook Pro"
+                                             class="w-full h-full object-contain"/>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-medium text-sm">AuraBook Pro</p>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400">수량: 1</p>
+                                    </div>
+                                    <p class="font-medium">$2,499</p>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-16 h-16 rounded-xl bg-white/50 dark:bg-white/5 flex items-center justify-center overflow-hidden">
+                                        <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=800&q=80"
+                                             alt="PowerX Gaming"
+                                             class="w-full h-full object-contain"/>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-medium text-sm">PowerX Gaming</p>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400">수량: 1</p>
+                                    </div>
+                                    <p class="font-medium">$3,299</p>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-16 h-16 rounded-xl bg-white/50 dark:bg-white/5 flex items-center justify-center overflow-hidden">
+                                        <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=800&q=80"
+                                             alt="EduBook Plus"
+                                             class="w-full h-full object-contain"/>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-medium text-sm">EduBook Plus</p>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400">수량: 1</p>
+                                    </div>
+                                    <p class="font-medium">$899</p>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-200 dark:border-white/10 space-y-3">
+                                <div class="flex justify-between text-slate-600 dark:text-slate-400">
+                                    <span>상품 금액</span>
+                                    <span>$6,697</span>
+                                </div>
+                                <div class="flex justify-between text-slate-600 dark:text-slate-400">
+                                    <span>배송비</span>
+                                    <span class="text-green-500">무료</span>
+                                </div>
+                                <div class="flex justify-between text-slate-600 dark:text-slate-400">
+                                    <span>할인</span>
+                                    <span class="text-primary">-$200</span>
+                                </div>
+                                <div class="flex justify-between text-slate-600 dark:text-slate-400">
+                                    <span>세금</span>
+                                    <span>$650</span>
+                                </div>
+                                <div class="pt-4 border-t border-slate-200 dark:border-white/10">
+                                    <div class="flex justify-between text-xl font-medium">
+                                        <span>총 결제 금액</span>
+                                        <span class="text-primary">$7,147</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="w-full bg-primary hover:bg-purple-600 text-white font-semibold py-4 px-8 rounded-full transition-all duration-300 glow-button flex items-center justify-center gap-2 group">
+                                <span class="material-icons-outlined">lock</span>
+                                <span>안전하게 결제하기</span>
+                            </button>
+
+                            <p class="text-xs text-center text-slate-500 dark:text-slate-400">
+                                결제 정보는 안전하게 암호화됩니다
+                            </p>
+                        </div>
+
+                        <!-- Security Badges -->
+                        <div class="p-6 rounded-3xl glass-card bg-white/50 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                            <div class="flex items-center justify-center gap-4">
+                                <div class="flex items-center gap-2">
+                                    <span class="material-icons-outlined text-green-500">verified_user</span>
+                                    <span class="text-xs text-slate-600 dark:text-slate-400">SSL 보안</span>
+                                </div>
+                                <div class="w-px h-6 bg-slate-300 dark:bg-white/20"></div>
+                                <div class="flex items-center gap-2">
+                                    <span class="material-icons-outlined text-blue-500">shield</span>
+                                    <span class="text-xs text-slate-600 dark:text-slate-400">구매 보호</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="px-6 py-8 border-t border-slate-200 dark:border-white/10 mt-16">
+        <div class="max-w-7xl mx-auto text-center text-sm text-slate-500 dark:text-slate-400">
+            <p>© 2025 LuxLaptop. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

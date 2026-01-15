@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html class="dark" lang="ko">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>LuxLaptop - 프리미엄 노트북 쇼핑몰</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#A855F7",
+                        "background-light": "#F8F9FA",
+                        "background-dark": "#000000",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glow-button {
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top center, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+        }
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white transition-colors duration-300">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 px-6 py-4 glass-card bg-white/80 dark:bg-black/80 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <span class="material-icons-outlined text-primary text-3xl">laptop_mac</span>
+                <h1 class="text-2xl font-light tracking-tight">LuxLaptop</h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="p-2 rounded-full hover:bg-white/10 transition-colors">
+                    <span class="material-icons-outlined">search</span>
+                </button>
+                <button onclick="window.location.href='cart.html'" class="relative p-2 rounded-full hover:bg-white/10 transition-colors">
+                    <span class="material-icons-outlined">shopping_bag</span>
+                    <span class="absolute -top-1 -right-1 w-5 h-5 bg-primary rounded-full text-white text-xs flex items-center justify-center">3</span>
+                </button>
+                <button onclick="document.documentElement.classList.toggle('dark')" class="p-2 rounded-full hover:bg-white/10 transition-colors">
+                    <span class="material-icons-outlined">dark_mode</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative min-h-screen pt-24 pb-16">
+        <div class="absolute inset-0 hero-gradient pointer-events-none"></div>
+
+        <!-- Hero Section -->
+        <section class="relative px-6 py-16">
+            <div class="max-w-7xl mx-auto text-center space-y-6">
+                <span class="text-xs uppercase tracking-[0.3em] font-medium text-primary">2025 프리미엄 컬렉션</span>
+                <h2 class="text-6xl md:text-7xl font-extralight tracking-tight leading-none">
+                    혁신적인 성능,<br/>
+                    <span class="text-primary">완벽한 경험</span>
+                </h2>
+                <p class="text-xl font-light text-slate-500 dark:text-slate-400 max-w-2xl mx-auto">
+                    최첨단 기술로 설계된 프리미엄 노트북으로 새로운 차원의 생산성을 경험하세요
+                </p>
+            </div>
+        </section>
+
+        <!-- Filter Section -->
+        <section class="px-6 py-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-wrap gap-3 justify-center">
+                    <button class="px-6 py-3 rounded-full bg-primary text-white font-medium transition-all">
+                        전체
+                    </button>
+                    <button class="px-6 py-3 rounded-full glass-card bg-white/50 dark:bg-white/5 hover:bg-white/70 dark:hover:bg-white/10 transition-all">
+                        게이밍
+                    </button>
+                    <button class="px-6 py-3 rounded-full glass-card bg-white/50 dark:bg-white/5 hover:bg-white/70 dark:hover:bg-white/10 transition-all">
+                        비즈니스
+                    </button>
+                    <button class="px-6 py-3 rounded-full glass-card bg-white/50 dark:bg-white/5 hover:bg-white/70 dark:hover:bg-white/10 transition-all">
+                        크리에이터
+                    </button>
+                    <button class="px-6 py-3 rounded-full glass-card bg-white/50 dark:bg-white/5 hover:bg-white/70 dark:hover:bg-white/10 transition-all">
+                        학생/교육
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Grid -->
+        <section class="px-6 py-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <!-- Product Card 1 -->
+                    <div onclick="window.location.href='product-details.html'" class="product-card cursor-pointer group">
+                        <div class="p-6 rounded-3xl glass-card bg-white/50 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                            <div class="relative aspect-[4/3] mb-6 flex items-center justify-center">
+                                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwxxSfyWtqd3azSyc6Fx0VeU_Q2APLJqG3PlZ-P8vc7wvUWYlwO1rmnW7EmE3tQlIi59Wg-Aof_x8jCCzRJcATFoIze07swd9hTMpWcUno3dHhODJC11I6zFEJ3HAq0eXz71Q9tFK-do1HOgF1iJVNH1zjDB-s7hJe5FKqr-3XI-otWHyPnkYpv48b6yYqf9Kb7aV_P_7YswkLPV2HH5t5kbbEmw-BOwiSWhGtw3sRvT-swTuVh6ydxFj5wlAEE0enpubCPTwMn2dX"
+                                     alt="AuraBook Pro"
+                                     class="w-full h-full object-contain drop-shadow-2xl group-hover:scale-110 transition-transform duration-500"/>
+                                <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-primary/20 text-primary text-xs font-medium backdrop-blur-xl">NEW</span>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h3 class="text-2xl font-light tracking-tight">AuraBook Pro</h3>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">2025 Edition</p>
+                                    </div>
+                                    <button class="p-2 rounded-full hover:bg-white/10 transition-colors">
+                                        <span class="material-icons-outlined text-slate-400">favorite_border</span>
+                                    </button>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-2 py-1 rounded-lg bg-primary/10 text-primary text-[10px] font-medium">M3 Ultra Max</span>
+                                    <span class="px-2 py-1 rounded-lg bg-primary/10 text-primary text-[10px] font-medium">64GB RAM</span>
+                                    <span class="px-2 py-1 rounded-lg bg-primary/10 text-primary text-[10px] font-medium">2TB SSD</span>
+                                </div>
+                                <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-white/10">
+                                    <p class="text-2xl font-light">$2,499</p>
+                                    <button class="px-6 py-2 rounded-full bg-primary text-white text-sm font-medium hover:bg-purple-600 transition-colors">
+                                        구매하기
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 2 -->
+                    <div onclick="window.location.href='product-details.html'" class="product-card cursor-pointer group">
+                        <div class="p-6 rounded-3xl glass-card bg-white/50 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                            <div class="relative aspect-[4/3] mb-6 flex items-center justify-center">
+                                <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=800&q=80"
+                                     alt="PowerX Gaming"
+                                     class="w-full h-full object-contain drop-shadow-2xl group-hover:scale-110 transition-transform duration-500"/>
+                                <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-red-500/20 text-red-500 text-xs font-medium backdrop-blur-xl">HOT</span>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h3 class="text-2xl font-light tracking-tight">PowerX Gaming</h3>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">게이밍 시리즈</p>
+                                    </div>
+                                    <button class="p-2 rounded-full hover:bg-white/10 transition-colors">
+                                        <span class="material-icons-outlined text-slate-400">favorite_border</span>
+                                    </button>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-2 py-1 rounded-lg bg-primary/10 text-primary text-[10px] font-medium">RTX 4090</span>
+                                    <span class="px-2 py-1 rounded-lg bg-primary/10 text-primary text-[10px] font-medium">32GB DDR5</span>
+                                    <span class="px-2 py-1 rounded-lg bg-primary/10 text-primary text-[10px] font-medium">1TB NVMe</span>
+                                </div>
+                                <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-white/10">
+                                    <p class="text-2xl font-light">$3,299</p>
+                                    <button class="px-6 py-2 rounded-full bg-primary text-white text-sm font-medium hover:bg-purple-600 transition-colors">
+                                        구매하기
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 3 -->
+                    <div onclick="window.location.href='product-details.html'" class="product-card cursor-pointer group">
+                        <div class="p-6 rounded-3xl glass-card bg-white/50 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                            <div class="relative aspect-[4/3] mb-6 flex items-center justify-center">
+                                <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=800&q=80"
+                                     alt="SlimBook Air"
+                                     class="w-full h-full object-contain drop-shadow-2xl group-hover:scale-110 transition-transform duration-500"/>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h3 class="text-2xl font-light tracking-tight">SlimBook Air</h3>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">울트라 포터블</p>
+                                    </div>
+                                    <button class="p-2 rounded-full hover:bg-white/10 transition-colors">
+                                        <span class="material-icons-outlined text-slate-400">favorite_border</span>
+                                    </button>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-2 py-1 rounded-lg bg-primary/10 text-primary text-[10px] font-medium">i7-13700H</span>
+                                    <span class="px-2 py-1 rounded-lg bg-primary/10 text-primary text-[10px] font-medium">16GB RAM</span>
+                                    <span class="px-2 py-1 rounded-lg bg-primary/10 text-primary text-[10px] font-medium">512GB SSD</span>
+                                </div>
+                                <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-white/10">
+                                    <p class="text-2xl font-light">$1,299</p>
+                                    <button class="px-6 py-2 rounded-full bg-primary text-white text-sm font-medium hover:bg-purple-600 transition-colors">
+                                        구매하기
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 4 -->
+                    <div onclick="window.location.href='product-details.html'" class="product-card cursor-pointer group">
+                        <div class="p-6 rounded-3xl glass-card bg-white/50 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                            <div class="relative aspect-[4/3] mb-6 flex items-center justify-center">
+                                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800&q=80"
+                                     alt="CreatorBook Studio"
+                                     class="w-full h-full object-contain drop-shadow-2xl group-hover:scale-110 transition-transform duration-500"/>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h3 class="text-2xl font-light tracking-tight">CreatorBook Studio</h3>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">크리에이터 에디션</p>
+                                    </div>
+                                    <button class="p-2 rounded-full hover:bg-white/10 transition-colors">
+                                        <span class="material-icons-outlined text-slate-400">favorite_border</span>
+                                    </button>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-2 py-1 rounded-lg bg-primary/10 text-primary text-[10px] font-medium">RTX 4070</span>
+                                    <span class="px-2 py-1 rounded-lg bg-primary/10 text-primary text-[10px] font-medium">32GB RAM</span>
+                                    <span class="px-2 py-1 rounded-lg bg-primary/10 text-primary text-[10px] font-medium">1TB SSD</span>
+                                </div>
+                                <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-white/10">
+                                    <p class="text-2xl font-light">$2,199</p>
+                                    <button class="px-6 py-2 rounded-full bg-primary text-white text-sm font-medium hover:bg-purple-600 transition-colors">
+                                        구매하기
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 5 -->
+                    <div onclick="window.location.href='product-details.html'" class="product-card cursor-pointer group">
+                        <div class="p-6 rounded-3xl glass-card bg-white/50 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                            <div class="relative aspect-[4/3] mb-6 flex items-center justify-center">
+                                <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=800&q=80"
+                                     alt="EduBook Plus"
+                                     class="w-full h-full object-contain drop-shadow-2xl group-hover:scale-110 transition-transform duration-500"/>
+                                <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-green-500/20 text-green-500 text-xs font-medium backdrop-blur-xl">SALE</span>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h3 class="text-2xl font-light tracking-tight">EduBook Plus</h3>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">학생 특화</p>
+                                    </div>
+                                    <button class="p-2 rounded-full hover:bg-white/10 transition-colors">
+                                        <span class="material-icons-outlined text-slate-400">favorite_border</span>
+                                    </button>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-2 py-1 rounded-lg bg-primary/10 text-primary text-[10px] font-medium">i5-1340P</span>
+                                    <span class="px-2 py-1 rounded-lg bg-primary/10 text-primary text-[10px] font-medium">16GB RAM</span>
+                                    <span class="px-2 py-1 rounded-lg bg-primary/10 text-primary text-[10px] font-medium">512GB SSD</span>
+                                </div>
+                                <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-white/10">
+                                    <div>
+                                        <p class="text-2xl font-light">$899</p>
+                                        <p class="text-sm text-slate-400 line-through">$1,199</p>
+                                    </div>
+                                    <button class="px-6 py-2 rounded-full bg-primary text-white text-sm font-medium hover:bg-purple-600 transition-colors">
+                                        구매하기
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 6 -->
+                    <div onclick="window.location.href='product-details.html'" class="product-card cursor-pointer group">
+                        <div class="p-6 rounded-3xl glass-card bg-white/50 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                            <div class="relative aspect-[4/3] mb-6 flex items-center justify-center">
+                                <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800&q=80"
+                                     alt="BusinessBook Elite"
+                                     class="w-full h-full object-contain drop-shadow-2xl group-hover:scale-110 transition-transform duration-500"/>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h3 class="text-2xl font-light tracking-tight">BusinessBook Elite</h3>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">비즈니스 프로</p>
+                                    </div>
+                                    <button class="p-2 rounded-full hover:bg-white/10 transition-colors">
+                                        <span class="material-icons-outlined text-slate-400">favorite_border</span>
+                                    </button>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-2 py-1 rounded-lg bg-primary/10 text-primary text-[10px] font-medium">i9-13900H</span>
+                                    <span class="px-2 py-1 rounded-lg bg-primary/10 text-primary text-[10px] font-medium">32GB RAM</span>
+                                    <span class="px-2 py-1 rounded-lg bg-primary/10 text-primary text-[10px] font-medium">1TB SSD</span>
+                                </div>
+                                <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-white/10">
+                                    <p class="text-2xl font-light">$1,899</p>
+                                    <button class="px-6 py-2 rounded-full bg-primary text-white text-sm font-medium hover:bg-purple-600 transition-colors">
+                                        구매하기
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="px-6 py-16 mt-16">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="p-8 rounded-3xl glass-card bg-white/50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-center space-y-4">
+                        <span class="material-icons-outlined text-primary text-5xl">local_shipping</span>
+                        <h3 class="text-xl font-medium">무료 배송</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm">전국 무료 배송 및 빠른 배달</p>
+                    </div>
+                    <div class="p-8 rounded-3xl glass-card bg-white/50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-center space-y-4">
+                        <span class="material-icons-outlined text-primary text-5xl">verified_user</span>
+                        <h3 class="text-xl font-medium">품질 보증</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm">3년 무상 품질 보증 서비스</p>
+                    </div>
+                    <div class="p-8 rounded-3xl glass-card bg-white/50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-center space-y-4">
+                        <span class="material-icons-outlined text-primary text-5xl">support_agent</span>
+                        <h3 class="text-xl font-medium">24/7 고객 지원</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm">언제든지 문의 가능한 전문 상담</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="px-6 py-12 border-t border-slate-200 dark:border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="material-icons-outlined text-primary text-3xl">laptop_mac</span>
+                        <h3 class="text-xl font-light">LuxLaptop</h3>
+                    </div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">프리미엄 노트북의 새로운 기준</p>
+                </div>
+                <div class="space-y-4">
+                    <h4 class="font-medium">제품</h4>
+                    <ul class="space-y-2 text-sm text-slate-500 dark:text-slate-400">
+                        <li><a href="#" class="hover:text-primary transition-colors">전체 제품</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">신제품</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">베스트셀러</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">특가 상품</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-4">
+                    <h4 class="font-medium">고객 지원</h4>
+                    <ul class="space-y-2 text-sm text-slate-500 dark:text-slate-400">
+                        <li><a href="#" class="hover:text-primary transition-colors">고객센터</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">배송 조회</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">반품/교환</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-4">
+                    <h4 class="font-medium">회사 정보</h4>
+                    <ul class="space-y-2 text-sm text-slate-500 dark:text-slate-400">
+                        <li><a href="#" class="hover:text-primary transition-colors">회사 소개</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">채용</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">이용약관</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">개인정보처리방침</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 pt-8 border-t border-slate-200 dark:border-white/10 text-center text-sm text-slate-500 dark:text-slate-400">
+                <p>© 2025 LuxLaptop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

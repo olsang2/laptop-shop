@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AuraBook Pro - Product Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#A855F7",
+                        "background-light": "#F8F9FA",
+                        "background-dark": "#000000",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glow-button {
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white transition-colors duration-300">
+<header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-12 pointer-events-none">
+<button onclick="window.location.href='index.html'" class="pointer-events-auto p-3 rounded-full glass-card flex items-center justify-center text-slate-900 dark:text-white">
+<span class="material-icons-outlined">arrow_back_ios_new</span>
+</button>
+<button onclick="window.location.href='cart.html'" class="pointer-events-auto p-3 rounded-full glass-card flex items-center justify-center text-slate-900 dark:text-white relative">
+<span class="material-icons-outlined">shopping_bag</span>
+<span class="absolute -top-1 -right-1 w-5 h-5 bg-primary rounded-full text-white text-xs flex items-center justify-center">3</span>
+</button>
+</header>
+<main class="relative min-h-screen pb-32">
+<div class="absolute inset-0 hero-gradient pointer-events-none"></div>
+<section class="relative pt-24 px-6">
+<div class="w-full flex justify-center">
+<div class="relative w-full max-w-sm aspect-[4/3] flex items-center justify-center">
+<img alt="Sleek silver high-end laptop" class="w-full h-full object-contain drop-shadow-2xl scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwxxSfyWtqd3azSyc6Fx0VeU_Q2APLJqG3PlZ-P8vc7wvUWYlwO1rmnW7EmE3tQlIi59Wg-Aof_x8jCCzRJcATFoIze07swd9hTMpWcUno3dHhODJC11I6zFEJ3HAq0eXz71Q9tFK-do1HOgF1iJVNH1zjDB-s7hJe5FKqr-3XI-otWHyPnkYpv48b6yYqf9Kb7aV_P_7YswkLPV2HH5t5kbbEmw-BOwiSWhGtw3sRvT-swTuVh6ydxFj5wlAEE0enpubCPTwMn2dX"/>
+<div class="absolute -bottom-10 -right-10 w-64 h-64 bg-primary/20 blur-[100px] rounded-full"></div>
+</div>
+</div>
+</section>
+<section class="px-8 mt-12">
+<div class="space-y-2">
+<span class="text-xs uppercase tracking-[0.3em] font-medium text-primary">2025 Edition</span>
+<h1 class="text-5xl font-extralight tracking-tight leading-none text-slate-900 dark:text-white">
+                    AuraBook Pro
+                </h1>
+<p class="text-2xl font-light text-slate-500 dark:text-slate-400 mt-2">$2,499.00</p>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-12">
+<div class="p-6 rounded-3xl glass-card bg-white/50 dark:bg-white/5">
+<span class="material-icons-outlined text-primary mb-3">memory</span>
+<p class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Processor</p>
+<p class="text-lg font-medium">M3 Ultra Max</p>
+</div>
+<div class="p-6 rounded-3xl glass-card bg-white/50 dark:bg-white/5">
+<span class="material-icons-outlined text-primary mb-3">storage</span>
+<p class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Storage</p>
+<p class="text-lg font-medium">2TB SSD NVMe</p>
+</div>
+<div class="p-6 rounded-3xl glass-card bg-white/50 dark:bg-white/5">
+<span class="material-icons-outlined text-primary mb-3">developer_board</span>
+<p class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Memory</p>
+<p class="text-lg font-medium">64GB Unified</p>
+</div>
+<div class="p-6 rounded-3xl glass-card bg-white/50 dark:bg-white/5">
+<span class="material-icons-outlined text-primary mb-3">battery_charging_full</span>
+<p class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Battery</p>
+<p class="text-lg font-medium">22 Hours Pro</p>
+</div>
+</div>
+<div class="mt-12 space-y-4">
+<h3 class="text-sm font-semibold uppercase tracking-widest text-slate-900 dark:text-white">Overview</h3>
+<p class="text-slate-600 dark:text-slate-400 leading-relaxed font-light">
+                    Experience the future of performance. The AuraBook Pro combines surgical-grade magnesium alloy with the most advanced silicon architecture ever created for a mobile workstation.
+                </p>
+</div>
+</section>
+</main>
+<div class="fixed bottom-0 left-0 right-0 p-8 pt-4 bg-gradient-to-t from-background-light dark:from-background-dark via-background-light/95 dark:via-background-dark/95 to-transparent">
+<div class="max-w-md mx-auto flex gap-4">
+<button onclick="window.location.href='cart.html'" class="flex-1 bg-primary hover:bg-purple-600 text-white font-semibold py-5 px-8 rounded-full transition-all duration-300 glow-button flex items-center justify-center gap-2 group">
+<span>장바구니에 추가</span>
+<span class="material-icons-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<button class="p-5 rounded-full glass-card bg-white/50 dark:bg-white/5 flex items-center justify-center text-slate-900 dark:text-white border border-slate-200 dark:border-white/10">
+<span class="material-icons-outlined">favorite_border</span>
+</button>
+</div>
+</div>
+<button class="fixed bottom-32 right-6 p-4 rounded-full bg-primary/20 backdrop-blur-xl border border-primary/30 text-primary flex items-center justify-center z-[100]" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-icons-outlined">dark_mode</span>
+</button>
+
+</body></html>
